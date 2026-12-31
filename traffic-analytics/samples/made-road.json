@@ -1,0 +1,344 @@
+{
+ "title": "Try it with a made road (plates and speed)",
+ "videos": [
+  {
+   "camera": "Made road",
+   "video": "made-road.mp4",
+   "setup": {
+    "line": [
+     [
+      0,
+      50
+     ],
+     [
+      100,
+      50
+     ]
+    ],
+    "road": [
+     [
+      0,
+      100
+     ],
+     [
+      100,
+      100
+     ],
+     [
+      100,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "width": 42.666666666666664,
+    "length": 24.0
+   },
+   "recorded_at": "2026-12-01T10:00:00"
+  }
+ ],
+ "expected": {
+  "vehicles": 42,
+  "plates": [
+   "QP69NWH",
+   "QD93TRB",
+   "QV46DCZ",
+   "QB44MUK",
+   "QY83CCH",
+   "QX59SUK",
+   "QW67PZK",
+   "QV64JTN",
+   "QX97JMC",
+   "QS95RCN",
+   "QN33AUS",
+   "QC37UTD",
+   "QL88YCA",
+   "QH43HSP",
+   "QP82PWR",
+   "QX69CXP",
+   "QE88UTZ",
+   "QS92BTM",
+   "QB69CCZ",
+   "QV52MMM",
+   "QP69CCU",
+   "QU65HZW",
+   "QH34APZ",
+   "QZ35DXY",
+   "QS74EYS",
+   "QC73TWY",
+   "QT83AKS",
+   "QW33RHL",
+   "QJ74MRB",
+   "QD46ABB",
+   "QA24LUW",
+   "QA35XWD",
+   "QX99YRN",
+   "QR88BFY",
+   "QE67MNC",
+   "QX25FDT",
+   "QB98ETX",
+   "QN84LDT",
+   "QX36CJC",
+   "QX98SBD",
+   "QL87LRD",
+   "QB38HKN"
+  ],
+  "cars": [
+   {
+    "direction": "A to B",
+    "kmh": 40,
+    "plate": "QP69NWH",
+    "at": 1.14
+   },
+   {
+    "direction": "B to A",
+    "kmh": 44,
+    "plate": "QD93TRB",
+    "at": 2.68
+   },
+   {
+    "direction": "A to B",
+    "kmh": 32,
+    "plate": "QV46DCZ",
+    "at": 2.75
+   },
+   {
+    "direction": "A to B",
+    "kmh": 24,
+    "plate": "QB44MUK",
+    "at": 2.85
+   },
+   {
+    "direction": "B to A",
+    "kmh": 35,
+    "plate": "QY83CCH",
+    "at": 4.87
+   },
+   {
+    "direction": "A to B",
+    "kmh": 44,
+    "plate": "QX59SUK",
+    "at": 5.07
+   },
+   {
+    "direction": "A to B",
+    "kmh": 42,
+    "plate": "QW67PZK",
+    "at": 5.35
+   },
+   {
+    "direction": "A to B",
+    "kmh": 14,
+    "plate": "QV64JTN",
+    "at": 8.68
+   },
+   {
+    "direction": "A to B",
+    "kmh": 14,
+    "plate": "QX97JMC",
+    "at": 8.99
+   },
+   {
+    "direction": "B to A",
+    "kmh": 17,
+    "plate": "QS95RCN",
+    "at": 9.2
+   },
+   {
+    "direction": "B to A",
+    "kmh": 30,
+    "plate": "QN33AUS",
+    "at": 12.12
+   },
+   {
+    "direction": "A to B",
+    "kmh": 28,
+    "plate": "QC37UTD",
+    "at": 14.67
+   },
+   {
+    "direction": "A to B",
+    "kmh": 36,
+    "plate": "QL88YCA",
+    "at": 14.75
+   },
+   {
+    "direction": "B to A",
+    "kmh": 21,
+    "plate": "QH43HSP",
+    "at": 15.25
+   },
+   {
+    "direction": "A to B",
+    "kmh": 35,
+    "plate": "QP82PWR",
+    "at": 16.37
+   },
+   {
+    "direction": "A to B",
+    "kmh": 32,
+    "plate": "QX69CXP",
+    "at": 17.27
+   },
+   {
+    "direction": "B to A",
+    "kmh": 48,
+    "plate": "QE88UTZ",
+    "at": 17.55
+   },
+   {
+    "direction": "A to B",
+    "kmh": 24,
+    "plate": "QS92BTM",
+    "at": 18.59
+   },
+   {
+    "direction": "A to B",
+    "kmh": 29,
+    "plate": "QB69CCZ",
+    "at": 19.15
+   },
+   {
+    "direction": "B to A",
+    "kmh": 45,
+    "plate": "QV52MMM",
+    "at": 19.22
+   },
+   {
+    "direction": "B to A",
+    "kmh": 47,
+    "plate": "QP69CCU",
+    "at": 20.61
+   },
+   {
+    "direction": "A to B",
+    "kmh": 23,
+    "plate": "QU65HZW",
+    "at": 21.96
+   },
+   {
+    "direction": "A to B",
+    "kmh": 43,
+    "plate": "QH34APZ",
+    "at": 22.17
+   },
+   {
+    "direction": "A to B",
+    "kmh": 34,
+    "plate": "QZ35DXY",
+    "at": 23.62
+   },
+   {
+    "direction": "B to A",
+    "kmh": 18,
+    "plate": "QS74EYS",
+    "at": 24.69
+   },
+   {
+    "direction": "A to B",
+    "kmh": 31,
+    "plate": "QC73TWY",
+    "at": 25.29
+   },
+   {
+    "direction": "A to B",
+    "kmh": 33,
+    "plate": "QT83AKS",
+    "at": 25.93
+   },
+   {
+    "direction": "B to A",
+    "kmh": 46,
+    "plate": "QW33RHL",
+    "at": 27.68
+   },
+   {
+    "direction": "A to B",
+    "kmh": 26,
+    "plate": "QJ74MRB",
+    "at": 27.78
+   },
+   {
+    "direction": "A to B",
+    "kmh": 30,
+    "plate": "QD46ABB",
+    "at": 28.01
+   },
+   {
+    "direction": "B to A",
+    "kmh": 44,
+    "plate": "QA24LUW",
+    "at": 29.63
+   },
+   {
+    "direction": "A to B",
+    "kmh": 23,
+    "plate": "QA35XWD",
+    "at": 30.12
+   },
+   {
+    "direction": "A to B",
+    "kmh": 30,
+    "plate": "QX99YRN",
+    "at": 30.46
+   },
+   {
+    "direction": "B to A",
+    "kmh": 35,
+    "plate": "QR88BFY",
+    "at": 31.94
+   },
+   {
+    "direction": "A to B",
+    "kmh": 27,
+    "plate": "QE67MNC",
+    "at": 32.54
+   },
+   {
+    "direction": "A to B",
+    "kmh": 19,
+    "plate": "QX25FDT",
+    "at": 33.5
+   },
+   {
+    "direction": "B to A",
+    "kmh": 29,
+    "plate": "QB98ETX",
+    "at": 34.74
+   },
+   {
+    "direction": "A to B",
+    "kmh": 16,
+    "plate": "QN84LDT",
+    "at": 35.65
+   },
+   {
+    "direction": "A to B",
+    "kmh": 17,
+    "plate": "QX36CJC",
+    "at": 36.45
+   },
+   {
+    "direction": "B to A",
+    "kmh": 23,
+    "plate": "QX98SBD",
+    "at": 37.55
+   },
+   {
+    "direction": "A to B",
+    "kmh": 17,
+    "plate": "QL87LRD",
+    "at": 39.34
+   },
+   {
+    "direction": "A to B",
+    "kmh": 36,
+    "plate": "QB38HKN",
+    "at": 40.77
+   }
+  ]
+ },
+ "source": "Made from cars of person-bicycle-car-detection.mp4, https://github.com/intel-iot-devkit/sample-videos (CC BY 4.0). Changed: cars cut out, moved, enlarged, with invented plates."
+}

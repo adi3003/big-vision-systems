@@ -1,0 +1,62 @@
+{
+ "title": "Try it with a real crossing",
+ "videos": [
+  {
+   "camera": "Crossing",
+   "video": "crossing.mp4",
+   "setup": {
+    "line": [
+     [
+      2,
+      60
+     ],
+     [
+      98,
+      60
+     ]
+    ],
+    "road": [
+     [
+      5,
+      92
+     ],
+     [
+      95,
+      92
+     ],
+     [
+      85,
+      42
+     ],
+     [
+      15,
+      42
+     ]
+    ],
+    "metres": [
+     [
+      -2.519,
+      -7.959
+     ],
+     [
+      -8.179,
+      1.611
+     ],
+     [
+      -16.956,
+      -0.519
+     ],
+     [
+      -8.606,
+      -14.638
+     ]
+    ]
+   },
+   "recorded_at": "2026-12-01T10:00:00"
+  }
+ ],
+ "expected": {
+  "vehicles": 1
+ },
+ "source": "Intersection Monitoring, J. Godoy et al., https://zenodo.org/records/7727882 (CC BY 4.0). Changed: straightened, every second picture, compressed."
+}

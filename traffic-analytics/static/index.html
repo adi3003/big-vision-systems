@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traffic analytics</title>
+<link rel="stylesheet" href="/shared/style.css">
+<link rel="stylesheet" href="/shared/system.css">
+</head>
+<body>
+<header class="top">
+  <h1>Traffic analytics</h1>
+  <p class="soft">Counts vehicles, measures their speed and reads number plates. Everything stays on this computer.</p>
+  <p class="status" id="status" role="status"></p>
+</header>
+<nav class="tabs" id="tabs"></nav>
+<main>
+  <section id="videos"></section>
+  <section id="history" hidden>
+    <div class="stack wide">
+      <div class="card"><h2>Traffic over time</h2><div id="filters"></div><p></p><div id="totals"></div>
+        <p class="soft">The 85% speed is the number that traffic planners use: 85 of 100 vehicles drive this fast or slower.</p>
+        <a class="button quiet" id="csv" href="/api/vehicles.csv" download>Download as CSV</a></div>
+      <div class="grid" style="padding-bottom:0">
+        <div class="card"><h2>Vehicles by direction</h2><div id="chart-count"></div></div>
+        <div class="card"><h2>Speed in km/h</h2><div id="chart-speed"></div></div>
+      </div>
+      <div class="card"><h2>Types</h2><div id="types"></div></div>
+      <div class="card"><h2>Find a vehicle</h2>
+        <div class="row"><label class="field">Part of the plate <input type="text" id="plate" maxlength="12"></label></div>
+        <p></p><div id="vehicles"></div></div>
+    </div>
+  </section>
+  <section id="alerts" hidden></section>
+  <section id="cameras" hidden></section>
+  <section id="settings" hidden></section>
+</main>
+<script src="/shared/ui.js"></script>
+<script src="/shared/system.js"></script>
+<script src="/shared/charts.js"></script>
+<script>
+const speed = (kmh) => (kmh === null ? "–" : `${kmh.toFixed(0)} km/h`);
+const vehicleTable = (rows) => makeTable(["", "Time", "Type", "Direction", "Speed", "Plate"], rows.map((row) => [smallPicture(row.picture, row.type), row.at.slice(0, 19), row.type, row.direction, speed(row.kmh), row.plate || "–"]));
+let query = "";
+
+async function showResult(video, box) {
+  const rows = await getJson(`/api/vehicles?video=${video.id}`);
+  const speeds = rows.filter((row) => row.kmh !== null).map((row) => row.kmh);
+  const count = (direction) => rows.filter((row) => row.direction === direction).length;
+  box.append(makeStats([[rows.length, "vehicles"], [count("A to B"), "from A to B"], [count("B to A"), "from B to A"], [speeds.length ? speed(Math.max(...speeds)) : null, "fastest"]]));
+  if (!video.result.speed_on) box.append(make("p", { className: "soft", textContent: "To measure speed, mark a rectangle on the road in the tab Cameras and enter its real size." }));
+  if (!video.result.plates_on) box.append(make("p", { className: "soft", textContent: "Plates were not read. They are switched off, or the trained weights are missing." }));
+  if (rows.length) box.append(vehicleTable(rows));
+}
+
+async function showVehicles() {
+  const rows = await getJson(`/api/vehicles?${query}&plate=${encodeURIComponent($("plate").value)}`);
+  $("vehicles").replaceChildren(rows.length ? vehicleTable(rows) : make("p", { className: "soft", textContent: "No vehicle fits." }));
+}
+
+async function showHistory(newQuery) {
+  query = newQuery;
+  $("csv").href = `/api/vehicles.csv?${query}`;
+  const reply = await getJson(`/api/history?${query}`), total = reply.total;
+  $("totals").replaceChildren(makeStats([[total.vehicles, "vehicles"], [speed(total.typical_kmh), "typical speed"], [speed(total.v85), "85% speed"], [percent(total.too_fast), "over the limit"]]));
+  drawChart($("chart-count"), reply.rows, [{ key: "a_to_b", name: "A to B" }, { key: "b_to_a", name: "B to A" }]);
+  drawChart($("chart-speed"), reply.rows, [{ key: "typical_kmh", name: "Typical" }, { key: "v85", name: "85% speed" }], { kind: "line", unit: "km/h" });
+  $("types").replaceChildren(makeTable(["Type", "Vehicles"], reply.types.map((row) => [row.label, row.vehicles])));
+  await showVehicles();
+}
+
+const openHistory = setupFilters($("filters"), showHistory);
+$("plate").addEventListener("input", () => attempt(showVehicles));
+startSystem({
+  shapes: [
+    { name: "line", label: "Counting line", points: 2, hint: "Click the two ends of a line across the road. A and B name the two sides." },
+    { name: "road", label: "Road rectangle", points: 4, ground: true, hint: "Click the four corners of a rectangle on the road: near left, near right, far right, far left. Lane marks help." },
+  ],
+  fields: [
+    { name: "width", label: "Real width of the rectangle (m)", value: 0 }, { name: "length", label: "Real length of the rectangle (m)", value: 0 },
+    { name: "allowed", label: "Allowed direction", choices: ["both", "A to B", "B to A"], value: "both" },
+  ],
+  showResult,
+  history: ["History", openHistory],
+});
+</script>
+</body>
+</html>
