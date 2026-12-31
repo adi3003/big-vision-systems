@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop analytics</title>
+<link rel="stylesheet" href="/shared/style.css">
+<link rel="stylesheet" href="/shared/system.css">
+</head>
+<body>
+<header class="top">
+  <h1>Shop analytics</h1>
+  <p class="soft">Counts visitors, measures waiting times and shows where people walk and stop. No faces are used and nobody is recognised.</p>
+  <p class="status" id="status" role="status"></p>
+</header>
+<nav class="tabs" id="tabs"></nav>
+<main>
+  <section id="videos"></section>
+  <section id="history" hidden>
+    <div class="stack wide">
+      <div class="card"><h2>Visitors over time</h2><div id="filters"></div><p></p><div id="totals"></div>
+        <a class="button quiet" id="csv" href="/api/history.csv" download>Download as CSV</a></div>
+      <div class="grid" style="padding-bottom:0">
+        <div class="card"><h2>People at the door</h2><div id="chart-door"></div></div>
+        <div class="card"><h2>Average wait in seconds</h2><div id="chart-wait"></div></div>
+      </div>
+      <div class="card"><h2>Heat map</h2>
+        <p class="soft" id="heat-text">Choose one camera above.</p>
+        <div id="heat-map"></div></div>
+    </div>
+  </section>
+  <section id="alerts" hidden></section>
+  <section id="cameras" hidden></section>
+  <section id="settings" hidden></section>
+</main>
+<script src="/shared/ui.js"></script>
+<script src="/shared/system.js"></script>
+<script src="/shared/charts.js"></script>
+<script>
+const time = (seconds) => (seconds === null ? "–" : seconds < 90 ? `${Math.round(seconds)} s` : `${(seconds / 60).toFixed(1)} min`);
+
+// Lay the seconds of every cell over the picture of the camera. More seconds mean a stronger colour.
+async function drawHeat(box, query) {
+  const reply = await getJson(`/api/heat?${query}`);
+  if (!reply.cells) { box.replaceChildren(make("p", { className: "soft", textContent: "No heat map for this time." })); return; }
+  const choice = make("select", {}, make("option", { value: "all", textContent: "everybody" }), make("option", { value: "still", textContent: "only people who stand still" }));
+  const canvas = make("canvas", { className: "preview" }), photo = new Image();
+  const paint = () => {
+    const cells = reply.cells[choice.value], most = Math.max(...cells.flat(), 0.01);
+    const small = make("canvas", { width: cells[0].length, height: cells.length }), pen = small.getContext("2d");
+    cells.forEach((row, y) => row.forEach((seconds, x) => {
+      // The root keeps places with little time visible next to very busy ones.
+      pen.fillStyle = `rgba(235, 80, 10, ${0.85 * Math.sqrt(seconds / most)})`;
+      pen.fillRect(x, y, 1, 1);
+    }));
+    canvas.width = photo.naturalWidth;
+    canvas.height = photo.naturalHeight;
+    const big = canvas.getContext("2d");
+    big.drawImage(photo, 0, 0);
+    big.imageSmoothingQuality = "high";
+    big.drawImage(small, 0, 0, canvas.width, canvas.height);
+    note.textContent = `The strongest colour is ${time(most)} in one of ${cells.length * cells[0].length} parts of the picture.`;
+  };
+  const note = make("p", { className: "soft" });
+  photo.onload = paint;
+  photo.src = `/files/${reply.picture}`;
+  choice.addEventListener("change", paint);
+  box.replaceChildren(make("label", { className: "field" }, "Show", choice), make("p"), canvas, note);
+}
+
+async function showResult(video, box) {
+  const result = video.result;
+  box.append(makeStats([[result.in, "came in"], [result.out, "went out"], ...(result.queue_on ? [[result.waits, "waits"], [time(result.average_wait), "average wait"], [result.longest_queue, "most in the queue"]] : [])]));
+  if (!result.queue_on) box.append(make("p", { className: "soft", textContent: "To measure waiting times, draw the queue area in the tab Cameras." }));
+  const heat = make("div");
+  box.append(make("h2", { textContent: "Where people were" }), heat);
+  await drawHeat(heat, new URLSearchParams({ camera: video.camera, video: video.id }));
+}
+
+async function showHistory(query) {
+  $("csv").href = `/api/history.csv?${query}`;
+  const reply = await getJson(`/api/history?${query}`), total = reply.total;
+  $("totals").replaceChildren(makeStats([[total.in, "came in"], [total.out, "went out"], [time(total.average_wait), "average wait"], [time(total.longest_wait), "longest wait"], [reply.busiest, "busiest"]]));
+  drawChart($("chart-door"), reply.rows, [{ key: "in", name: "In" }, { key: "out", name: "Out" }]);
+  drawChart($("chart-wait"), reply.rows, [{ key: "average_wait", name: "Average wait" }], { unit: "s" });
+  const camera = new URLSearchParams(query).get("camera");
+  $("heat-text").hidden = Boolean(camera);
+  if (camera) await drawHeat($("heat-map"), query); else $("heat-map").replaceChildren();
+}
+
+startSystem({
+  shapes: [
+    { name: "door", label: "Door line", points: 2, hint: "Click the two ends of a line that people cross when they come in. A and B name the two sides." },
+    { name: "queue", label: "Queue area", hint: "Click the corners of the floor area where people wait. Their feet decide if they are in it." },
+  ],
+  fields: [{ name: "inside", label: "This side of the door line is inside", choices: ["B", "A"], value: "B" }],
+  showResult,
+  history: ["History", setupFilters($("filters"), showHistory)],
+});
+</script>
+</body>
+</html>

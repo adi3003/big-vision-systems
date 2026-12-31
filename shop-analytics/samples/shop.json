@@ -1,0 +1,45 @@
+{
+ "title": "Try it with a supermarket",
+ "videos": [
+  {
+   "camera": "Supermarket",
+   "video": "shop.mp4",
+   "setup": {
+    "door": [
+     [
+      85,
+      0
+     ],
+     [
+      85,
+      100
+     ]
+    ],
+    "inside": "B",
+    "queue": [
+     [
+      30,
+      30
+     ],
+     [
+      55,
+      30
+     ],
+     [
+      55,
+      55
+     ],
+     [
+      30,
+      55
+     ]
+    ]
+   },
+   "recorded_at": "2026-12-01T10:00:00"
+  }
+ ],
+ "expected": {
+  "crossings": 9
+ },
+ "source": "NVIDIA PhysicalAI-SmartSpaces, MTMC_Tracking_2024, https://huggingface.co/datasets/nvidia/PhysicalAI-SmartSpaces (CC BY 4.0). Made with a 3D program. Changed: cut, made smaller."
+}
