@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worksite safety monitor</title>
+<link rel="stylesheet" href="/shared/style.css">
+<link rel="stylesheet" href="/shared/system.css">
+</head>
+<body>
+<header class="top">
+  <h1>Worksite safety monitor</h1>
+  <p class="soft">Finds people without a helmet or vest, people in the danger zone and people close to moving machines. A person checks every alert.</p>
+  <p class="status" id="status" role="status"></p>
+</header>
+<nav class="tabs" id="tabs"></nav>
+<main>
+  <section id="videos"></section>
+  <section id="history" hidden>
+    <div class="stack wide">
+      <div class="card"><h2>Safety report</h2><div id="filters"></div><p></p><div id="totals"></div></div>
+      <div class="grid" style="padding-bottom:0">
+        <div class="card"><h2>Alerts over time</h2><div id="chart"></div></div>
+        <div class="card"><h2>Alerts by rule</h2><div id="rules"></div><p></p><p class="soft">"Right" is the share of alerts that a person confirmed. A low share means that the rule needs another limit.</p></div>
+      </div>
+      <div class="card"><h2>Alerts by camera</h2><div id="by-camera"></div></div>
+    </div>
+  </section>
+  <section id="alerts" hidden></section>
+  <section id="cameras" hidden></section>
+  <section id="settings" hidden></section>
+</main>
+<script src="/shared/ui.js"></script>
+<script src="/shared/system.js"></script>
+<script src="/shared/charts.js"></script>
+<script>
+async function showResult(video, box) {
+  const result = video.result, names = Object.keys(result.alerts);
+  box.append(makeStats([[names.reduce((sum, name) => sum + result.alerts[name], 0), "alerts"], [result.most_people, "most people at once"]]));
+  box.append(makeTable(["Rule", "Alerts"], names.map((name) => [name, result.alerts[name]])));
+  const off = [];
+  if (!result.gear_on) off.push("Helmets and vests were not checked: the trained weights are missing, or both rules are off.");
+  if (!result.zone_on) off.push("Draw the danger zone in the tab Cameras.");
+  if (!result.metres_on) off.push("For the distance to machines, mark a rectangle on the ground in the tab Cameras and enter its real size.");
+  off.forEach((text) => box.append(make("p", { className: "soft", textContent: text })));
+  const open = make("button", { type: "button", className: "quiet", textContent: "Check the alerts" });
+  open.addEventListener("click", () => openTab("alerts"));
+  box.append(make("div", { className: "row" }, open));
+}
+
+async function showHistory(query) {
+  const reply = await getJson(`/api/history?${query}`);
+  $("totals").replaceChildren(makeStats([[reply.total, "alerts"], [reply.open, "not checked yet"], [reply.worst_hour, "hour with most alerts"]]));
+  drawChart($("chart"), reply.rows, [{ key: "alerts", name: "Alerts" }]);
+  $("rules").replaceChildren(makeTable(["Rule", "Alerts", "Checked", "Right"], reply.rules.map((row) => [row.rule, row.alerts, row.checked, percent(row.right)])));
+  $("by-camera").replaceChildren(makeTable(["Camera", "Alerts"], reply.cameras.map((row) => [row.camera, row.alerts])));
+}
+
+startSystem({
+  shapes: [
+    { name: "zone", label: "Danger zone", hint: "Click the corners of the danger zone on the floor. The feet of a person decide if they are in it." },
+    { name: "ground", label: "Ground rectangle", points: 4, ground: true, hint: "Click the four corners of a rectangle on the floor: near left, near right, far right, far left. Floor marks help." },
+  ],
+  fields: [{ name: "width", label: "Real width of the rectangle (m)", value: 0 }, { name: "length", label: "Real length of the rectangle (m)", value: 0 }],
+  showResult,
+  history: ["Report", setupFilters($("filters"), showHistory)],
+});
+</script>
+</body>
+</html>

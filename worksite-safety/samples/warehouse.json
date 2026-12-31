@@ -1,0 +1,70 @@
+{
+ "title": "Try it with a warehouse",
+ "videos": [
+  {
+   "camera": "Loading area",
+   "video": "warehouse.mp4",
+   "setup": {
+    "zone": [
+     [
+      10,
+      75
+     ],
+     [
+      40,
+      75
+     ],
+     [
+      40,
+      100
+     ],
+     [
+      10,
+      100
+     ]
+    ],
+    "ground": [
+     [
+      10,
+      95
+     ],
+     [
+      90,
+      95
+     ],
+     [
+      80,
+      45
+     ],
+     [
+      20,
+      45
+     ]
+    ],
+    "metres": [
+     [
+      2.858,
+      -11.519
+     ],
+     [
+      2.545,
+      -16.972
+     ],
+     [
+      6.127,
+      -18.385
+     ],
+     [
+      6.563,
+      -10.519
+     ]
+    ]
+   },
+   "recorded_at": "2026-12-01T10:00:00"
+  }
+ ],
+ "expected": {
+  "in_zone_seconds": 3
+ },
+ "source": "NVIDIA PhysicalAI-SmartSpaces, MTMC_Tracking_2026, https://huggingface.co/datasets/nvidia/PhysicalAI-SmartSpaces (CC BY 4.0). Made with a 3D program. Changed: cut, made smaller."
+}

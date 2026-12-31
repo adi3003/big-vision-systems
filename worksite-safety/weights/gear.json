@@ -1,0 +1,107 @@
+{
+  "project": "helmet-vest",
+  "date": "2026-12-30",
+  "machine": "Tesla T4, PyTorch 2.11.0+cu130, Ultralytics 8.4.267",
+  "dataset": "Construction-PPE, CC BY 4.0",
+  "start_weights": "yolo26s.pt",
+  "image_size": 960,
+  "confidence": 0.49,
+  "minutes": 30,
+  "epochs": 64,
+  "trial": false,
+  "pictures": {
+    "train": 680,
+    "val": 120,
+    "test": 200
+  },
+  "look_alikes_left_out": {
+    "val": 0,
+    "train": 0
+  },
+  "val": {
+    "mAP50": 0.857,
+    "mAP50-95": 0.688,
+    "precision": 0.919,
+    "recall": 0.801,
+    "classes": {
+      "person": {
+        "objects": 246,
+        "pictures": 119,
+        "precision": 0.975,
+        "recall": 0.934,
+        "mAP50": 0.981
+      },
+      "helmet": {
+        "objects": 161,
+        "pictures": 89,
+        "precision": 0.964,
+        "recall": 0.901,
+        "mAP50": 0.93
+      },
+      "vest": {
+        "objects": 180,
+        "pictures": 94,
+        "precision": 0.994,
+        "recall": 0.891,
+        "mAP50": 0.957
+      },
+      "no helmet": {
+        "objects": 79,
+        "pictures": 48,
+        "precision": 0.803,
+        "recall": 0.567,
+        "mAP50": 0.644
+      },
+      "no vest": {
+        "objects": 62,
+        "pictures": 43,
+        "precision": 0.861,
+        "recall": 0.71,
+        "mAP50": 0.772
+      }
+    }
+  },
+  "test": {
+    "mAP50": 0.886,
+    "mAP50-95": 0.681,
+    "precision": 0.952,
+    "recall": 0.834,
+    "classes": {
+      "person": {
+        "objects": 481,
+        "pictures": 200,
+        "precision": 0.978,
+        "recall": 0.948,
+        "mAP50": 0.973
+      },
+      "helmet": {
+        "objects": 294,
+        "pictures": 146,
+        "precision": 0.974,
+        "recall": 0.884,
+        "mAP50": 0.919
+      },
+      "vest": {
+        "objects": 340,
+        "pictures": 157,
+        "precision": 0.964,
+        "recall": 0.943,
+        "mAP50": 0.959
+      },
+      "no helmet": {
+        "objects": 179,
+        "pictures": 91,
+        "precision": 0.925,
+        "recall": 0.689,
+        "mAP50": 0.796
+      },
+      "no vest": {
+        "objects": 130,
+        "pictures": 84,
+        "precision": 0.92,
+        "recall": 0.706,
+        "mAP50": 0.782
+      }
+    }
+  }
+}
