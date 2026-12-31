@@ -1,0 +1,45 @@
+{
+ "title": "Try it with circuit boards",
+ "product": "Circuit board (sample)",
+ "source": "VisA, Amazon, https://github.com/amazon-science/spot-diff (CC BY 4.0). Changed: made smaller.",
+ "first": [
+  "first-1.jpg",
+  "first-2.jpg",
+  "first-3.jpg",
+  "first-4.jpg",
+  "first-5.jpg",
+  "first-6.jpg",
+  "first-7.jpg",
+  "first-8.jpg"
+ ],
+ "check": {
+  "good": [
+   "check-good-1.jpg",
+   "check-good-2.jpg",
+   "check-good-3.jpg",
+   "check-good-4.jpg",
+   "check-good-5.jpg",
+   "check-good-6.jpg",
+   "check-good-7.jpg",
+   "check-good-8.jpg"
+  ],
+  "defect": [
+   "check-defect-1.jpg",
+   "check-defect-2.jpg",
+   "check-defect-3.jpg",
+   "check-defect-4.jpg",
+   "check-defect-5.jpg",
+   "check-defect-6.jpg",
+   "check-defect-7.jpg",
+   "check-defect-8.jpg"
+  ]
+ },
+ "line": [
+  "line-1-good.jpg",
+  "line-2-defect.jpg",
+  "line-3-defect.jpg",
+  "line-4-good.jpg",
+  "line-5-defect.jpg",
+  "line-6-good.jpg"
+ ]
+}

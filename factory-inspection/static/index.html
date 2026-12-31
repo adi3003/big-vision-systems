@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Factory inspection</title>
+<link rel="stylesheet" href="/shared/style.css">
+<link rel="stylesheet" href="/shared/system.css">
+<style>
+.parts{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));margin-top:14px;max-height:560px;overflow:auto}
+.part{padding:0;overflow:hidden;background:var(--bg);color:var(--ink);border:1px solid var(--line);font-weight:400;font-size:.84rem;text-align:left}
+.part[aria-current=true]{border-color:var(--accent);outline:2px solid var(--accent)}
+.part img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.part div{padding:6px 8px}
+#photo{width:100%;cursor:crosshair;touch-action:none}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Factory inspection</h1>
+  <p class="soft">Finds defects after seeing some photos of good parts. When it is wrong, correct it: it learns, and the page shows how much better it got.</p>
+  <div class="row"><label class="field">Product <select id="product"></select></label><span class="tag" id="version" hidden></span></div>
+  <p class="status" id="status" role="status"></p>
+</header>
+<nav class="tabs" id="tabs"></nav>
+<main>
+  <section id="inspect">
+    <p class="card" id="no-product">There is no product yet. Open the tab "Products" and try the sample.</p>
+    <div class="grid" id="line" hidden>
+      <div class="stack">
+        <div class="card"><h2>Check a part</h2>
+          <label class="drop" id="drop"><input type="file" accept="image/*"><b>Choose a photo</b> or drop it here<br><span class="soft">Same camera position as the first photos</span></label></div>
+        <div class="card"><h2>Last parts</h2>
+          <div class="row" style="margin-top:0"><label class="field">Show <select id="show"><option value="">all</option><option value="verdict=defect">defects</option><option value="verdict=good">good parts</option></select></label></div>
+          <div class="parts" id="parts"></div></div>
+      </div>
+      <div class="stack">
+        <div class="card" id="part" hidden><h2 id="part-title"></h2>
+          <canvas class="preview" id="photo"></canvas>
+          <p class="soft" id="part-text" style="margin-top:12px"></p>
+          <label><input type="checkbox" id="colours" checked> Show suspicious places</label>
+          <div class="row"><button type="button" class="quiet" id="say-good">It is good</button><button type="button" class="quiet" id="say-defect">It has a defect</button><button type="button" class="quiet" id="say-nothing">Take back</button></div>
+          <p class="soft" style="margin-top:12px">For a defect, you can first draw a box around it with the mouse. Then the system learns exactly this place.</p></div>
+        <div class="card"><h2>Learn</h2><p id="waiting"></p><button type="button" id="learn">Learn from the corrections</button><div id="gain"></div></div>
+      </div>
+    </div>
+  </section>
+  <section id="versions" hidden>
+    <div class="stack wide">
+      <div class="card"><h2>Is it getting better?</h2><p class="soft">Every version is measured on the check photos. No version ever learns from them.</p><div id="chart"></div></div>
+      <div class="card"><h2>Versions</h2><div id="version-table"></div></div>
+      <div class="card"><h2>Add check photos</h2><p class="soft">Add good parts and defects that the system has not seen. 30 or more of each give a number that you can trust.</p>
+        <div class="row"><label class="field">These photos show <select id="check-label"><option value="good">good parts</option><option value="defect">defects</option></select></label></div><p></p>
+        <label class="drop" id="check-drop"><input type="file" accept="image/*" multiple><b>Choose photos</b></label></div>
+    </div>
+  </section>
+  <section id="history" hidden>
+    <div class="stack wide">
+      <div class="card"><h2>Parts over time</h2><div class="row" id="filters"></div><p></p><div id="totals"></div><a class="button quiet" id="csv" download>Download as CSV</a></div>
+      <div class="grid" style="padding-bottom:0">
+        <div class="card"><h2>Good parts and defects</h2><div id="chart-parts"></div></div>
+        <div class="card"><h2>Alarms</h2><div id="alarms"></div></div>
+      </div>
+    </div>
+  </section>
+  <section id="products" hidden>
+    <div class="grid">
+      <div class="card"><h2>New product</h2>
+        <label class="field">Name <input type="text" id="name" maxlength="60"></label><p></p>
+        <label class="drop" id="first-drop"><input type="file" accept="image/*" multiple><b>Choose 5 to 100 photos of good parts</b><br><span class="soft">Same camera, same light, part in the same place</span></label>
+        <div class="row" id="samples"></div></div>
+      <div class="card"><h2>Products</h2><div id="product-table"></div></div>
+    </div>
+  </section>
+  <section id="settings" hidden></section>
+</main>
+<script src="/shared/ui.js"></script>
+<script src="/shared/system.js"></script>
+<script src="/shared/charts.js"></script>
+<script src="/static/inspection.js"></script>
+</body>
+</html>
