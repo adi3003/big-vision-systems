@@ -1,0 +1,95 @@
+{
+ "title": "Try it with two cameras",
+ "videos": [
+  {
+   "camera": "Camera 1",
+   "video": "camera-1.mp4",
+   "setup": {
+    "floor": [
+     [
+      10,
+      95
+     ],
+     [
+      90,
+      95
+     ],
+     [
+      80,
+      45
+     ],
+     [
+      20,
+      45
+     ]
+    ],
+    "metres": [
+     [
+      -18.167,
+      -6.842
+     ],
+     [
+      -14.992,
+      -13.651
+     ],
+     [
+      -10.012,
+      -11.98
+     ],
+     [
+      -13.686,
+      -4.102
+     ]
+    ]
+   },
+   "recorded_at": "2026-12-01T10:00:00"
+  },
+  {
+   "camera": "Camera 2",
+   "video": "camera-2.mp4",
+   "setup": {
+    "floor": [
+     [
+      10,
+      95
+     ],
+     [
+      90,
+      95
+     ],
+     [
+      80,
+      45
+     ],
+     [
+      20,
+      45
+     ]
+    ],
+    "metres": [
+     [
+      -19.653,
+      -3.698
+     ],
+     [
+      -18.343,
+      -11.129
+     ],
+     [
+      -13.078,
+      -10.802
+     ],
+     [
+      -14.594,
+      -2.204
+     ]
+    ]
+   },
+   "recorded_at": "2026-12-01T10:00:00"
+  }
+ ],
+ "expected": {
+  "people": 15
+ },
+ "source": "NVIDIA PhysicalAI-SmartSpaces, MTMC_Tracking_2024, https://huggingface.co/datasets/nvidia/PhysicalAI-SmartSpaces (CC BY 4.0). Made with a 3D program. Changed: cut, made smaller."
+}

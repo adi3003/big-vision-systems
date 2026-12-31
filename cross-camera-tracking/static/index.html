@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cross-camera tracking</title>
+<link rel="stylesheet" href="/shared/style.css">
+<link rel="stylesheet" href="/shared/system.css">
+<style>
+.way{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.walk{border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:.86rem;background:var(--bg)}
+.walk img{display:block;width:100%;height:170px;object-fit:contain;background:var(--card)}.walk div{padding:8px 10px}
+.walk button{padding:4px 8px;font-size:.82rem;margin-top:6px}
+.person{grid-template-columns:auto minmax(0,1fr)}.person img{width:44px;height:74px;object-fit:cover;border-radius:6px;grid-row:span 2}
+.people{max-height:640px;overflow:auto}
+svg.plan{display:block;width:100%;height:auto;max-height:340px;background:var(--bg);border:1px solid var(--line);border-radius:8px;margin-top:12px}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Cross-camera tracking</h1>
+  <p class="soft">Finds the same person again in the videos of several cameras and shows the way they took. It compares clothes and body shape, not faces. Nobody gets a name.</p>
+  <p class="status" id="status" role="status"></p>
+</header>
+<nav class="tabs" id="tabs"></nav>
+<main>
+  <section id="videos"></section>
+  <section id="history" hidden>
+    <div class="grid">
+      <div class="card"><h2>People</h2>
+        <div class="row" style="margin-top:0"><label class="field">Seen by <select id="people-camera"></select></label><label><input type="checkbox" id="only-moved" checked> only people seen by more than one camera</label></div>
+        <div class="list people" id="people"></div></div>
+      <div class="card" id="person" hidden><h2 id="person-title"></h2><p class="soft" id="person-text"></p>
+        <div class="way" id="way"></div><div id="plan"></div>
+        <div class="row"><label class="field">The same person as number <input type="number" id="other" min="1"></label><button type="button" class="quiet" id="join">Join</button><button type="button" class="quiet" id="forget">Delete this person</button></div>
+        <h2 style="margin-top:22px">Walks that look similar</h2><div class="way" id="similar"></div></div>
+    </div>
+  </section>
+  <section id="report" hidden>
+    <div class="stack wide">
+      <div class="card"><h2>People over time</h2><div id="filters"></div><p></p><div id="totals"></div><div id="chart"></div>
+        <a class="button quiet" id="csv" href="/api/history.csv" download>Download as CSV</a></div>
+      <div class="grid" style="padding-bottom:0">
+        <div class="card"><h2>From camera to camera</h2><div id="moves"></div></div>
+        <div class="card"><h2>People per camera</h2><div id="per-camera"></div></div>
+      </div>
+    </div>
+  </section>
+  <section id="search" hidden>
+    <div class="card wide"><h2>Search with a photo</h2>
+      <p class="soft">Use a photo from the same day that shows the whole person, for example to find a lost child in a shopping centre. The result is a list of possible matches. A person must decide.</p>
+      <label class="drop" id="search-drop"><input type="file" accept="image/*"><b>Choose a photo</b> or drop it here</label><p></p>
+      <div class="way" id="found"></div></div>
+  </section>
+  <section id="alerts" hidden></section>
+  <section id="cameras" hidden></section>
+  <section id="settings" hidden></section>
+</main>
+<script src="/shared/ui.js"></script>
+<script src="/shared/system.js"></script>
+<script src="/shared/charts.js"></script>
+<script src="/static/people.js"></script>
+</body>
+</html>
