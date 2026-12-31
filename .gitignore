@@ -1,0 +1,16 @@
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+*.pyc
+# Your own videos, pictures and database
+data/
+# Public weights are downloaded on first use. The trained ones in <project>/weights/ belong in the repository.
+models/
+*.pt
+*.ts
+!*/weights/*.pt
+runs/
+kaggle_output/
+*.zip
+.DS_Store

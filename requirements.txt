@@ -1,0 +1,15 @@
+fastapi>=0.115.4
+uvicorn>=0.29
+python-multipart>=0.0.9
+numpy>=1.26
+pillow>=10.1
+opencv-python>=4.9
+# Finds and follows vehicles, people and forklifts. It also brings PyTorch.
+ultralytics>=8.4.260,<9
+# traffic-analytics: reads the text on number plates (Apache-2.0)
+rapidocr>=3.10,<4
+onnxruntime>=1.18
+# cross-camera-tracking: runs the model that recognises a person again (Apache-2.0)
+openvino>=2024.6
+# factory-inspection: DINOv2 (Apache-2.0)
+transformers>=4.45,<6
